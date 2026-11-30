@@ -32,11 +32,11 @@ def add_cors_headers(response):
     response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
     return response
 
-DATABASE_URL = os.environ.get('DATABASE_URL', '')
+DATABASE_URL = os.environ.get('postgres://153db3fbcb7b9cfa844e1d8dbc545389f140ca7fae4d12982ca5d80e66f7d50d:sk_sYNC0Pb6omK5tjzvddZav@db.prisma.io:5432/postgres?sslmode=require', '')
 MAX_ACTIVATIONS = 50
-ADMIN_LOGIN = os.environ.get("ADMIN_LOGIN", "admin")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
-ADMIN_KEY = os.environ.get("ADMIN_KEY", "zeushack")
+ADMIN_LOGIN = os.environ.get("zeuxelss", "admin")
+ADMIN_PASSWORD = os.environ.get("z3uxint", "")
+ADMIN_KEY = os.environ.get("zx_9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c2b1a", "zeushack")
 HWID_RESET_COOLDOWN_DAYS = int(os.environ.get("HWID_RESET_COOLDOWN_DAYS", "30"))
 
 CHECK_RATE = {}
