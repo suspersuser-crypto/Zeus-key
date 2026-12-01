@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeus-X · Premium Script для Roblox</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #030206; --panel: rgba(20,20,25,0.6); --border: rgba(140,90,255,0.2);
+    --text: #ffffff; --muted: #8e8e99; --accent: #8c5aff; --accent-glow: rgba(140,90,255,0.4);
+    --green: #00e676; --red: #ff2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+  
+  body {
+    background-color: var(--bg); color: var(--text); min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; overflow-x: hidden;
+    background-image: radial-gradient(circle at 50% 0%, rgba(140, 90, 255, 0.15) 0%, transparent 60%);
+  }
+
+  /* АНИМИРОВАННЫЙ ФОН */
+  .bg-orbs { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.4; animation: float 20s infinite alternate; }
+  .orb-1 { width: 400px; height: 400px; background: var(--accent); top: -10%; left: -10%; }
+  .orb-2 { width: 300px; height: 300px; background: var(--red); bottom: 10%; right: -5%; animation-delay: -5s; }
+  @keyframes float { 0% { transform: translate(0,0); } 100% { transform: translate(50px, 50px); } }
+
+  /* ГЕЙТ (Экран входа) */
+  .gate-screen {
+    position: fixed; inset: 0; z-index: 9999; background: var(--bg);
+    display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease;
+  }
+  .gate-screen.hidden { opacity: 0; pointer-events: none; }
+  .gate-box {
+    background: rgba(18, 15, 26, 0.8); backdrop-filter: blur(20px);
+    border: 1px solid var(--accent); border-radius: 24px; padding: 50px 40px;
+    width: 100%; max-width: 400px; text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px var(--accent-glow);
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .gate-logo { font-family: 'Syncopate', sans-serif; font-size: 32px; font-weight: 900; margin-bottom: 5px; background: linear-gradient(90deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .gate-sub { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; }
+  .gate-input {
+    width: 100%; padding: 16px; background: rgba(0,0,0,0.5); border: 1px solid rgba(140, 90, 255, 0.3);
+    border-radius: 12px; color: white; font-family: monospace; font-size: 16px; text-align: center;
+    margin-bottom: 20px; outline: none; transition: 0.3s;
+  }
+  .gate-input:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(140,90,255,0.3); }
+  .gate-btn {
+    width: 100%; padding: 16px; background: linear-gradient(135deg, #6b3fc2, var(--accent)); border: none;
+    border-radius: 12px; color: white; font-weight: 800; font-size: 15px; cursor: pointer;
+    text-transform: uppercase; transition: 0.3s; box-shadow: 0 4px 15px rgba(140,90,255,0.4);
+  }
+  .gate-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(140,90,255,0.6); }
+  .gate-msg { margin-top: 15px; font-size: 13px; font-weight: 600; min-height: 18px; }
+
+  /* ОСНОВНОЙ КОНТЕНТ */
+  .container { width: 100%; max-width: 1000px; padding: 100px 20px 60px; display: flex; flex-direction: column; align-items: center; }
+  .nav-bar {
+    position: absolute; top: 20px; display: flex; gap: 10px; background: rgba(255,255,255,0.03);
+    padding: 10px; border-radius: 16px; border: 1px solid var(--border); backdrop-filter: blur(10px);
+  }
+  .nav-btn {
+    padding: 10px 20px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+    border-radius: 10px; transition: 0.3s;
+  }
+  .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .nav-btn.active { background: var(--accent); color: #fff; box-shadow: 0 0 15px var(--accent-glow); }
+
+  .header { text-align: center; margin-bottom: 50px; animation: fadeInDown 1s backwards; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  .logo { font-family: 'Syncopate', sans-serif; font-size: 64px; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-bottom: 10px; background: linear-gradient(90deg, #fff, var(--accent), var(--red), #fff); background-size: 300% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientMove 5s linear infinite; }
+  @keyframes gradientMove { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+  .subtitle { color: var(--muted); font-size: 14px; letter-spacing: 6px; text-transform: uppercase; font-weight: 600; }
+</style>
+</head>
+<body>
+
+  <!-- ФОН -->
+  <div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+  <!-- ГЕЙТ -->
+  <div class="gate-screen" id="gateScreen">
+    <div class="gate-box">
+      <h1 class="gate-logo">ZEUS-X</h1>
+      <div class="gate-sub">Restricted Access</div>
+      <input type="text" class="gate-input" id="gateKeyInput" placeholder="VANTA-XXXX-XXXX-XXXX" autocomplete="off">
+      <button class="gate-btn" id="gateBtn">Разблокировать</button>
+      <div class="gate-msg" id="gateMsg"></div>
+    </div>
+  </div>
+
+  <!-- НАВИГАЦИЯ -->
+  <nav class="nav-bar">
+    <a href="index.html" class="nav-btn active">Главная</a>
+    <a href="shop.html" class="nav-btn">💎 Магазин</a>
+    <a href="dashboard.html" class="nav-btn">👤 Кабинет</a>
+    <a href="docs.html" class="nav-btn">📖 Docs</a>
+  </nav>
+
+  <div class="container">
+    <header class="header">
+      <h1 class="logo">ZEUS-X</h1>
+      <div class="subtitle">Premium Roblox Software</div>
+    </header>
+<!-- ВЫБОР ВЕРСИЙ -->
+<div style="width: 100%; background: var(--panel); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 28px; padding: 40px; margin-bottom: 30px; animation: fadeInUp 1s backwards;">
+  <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 30px; display: flex; align-items: center; gap: 15px;">
+    <span style="width: 6px; height: 24px; background: var(--accent); border-radius: 4px; box-shadow: 0 0 10px var(--accent);"></span>
+    Выбери свою версию
+  </h2>
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+    
+    <!-- Lite -->
+    <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 30px; transition: 0.3s;" onmouseover="this.style.borderColor='rgba(140,90,255,0.5)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <span style="font-size: 22px; font-weight: 900; color: #60a5fa;">LITE</span>
+        <span style="background: rgba(96,165,250,0.1); color: #60a5fa; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;">v3.4</span>
+      </div>
+      <p style="color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 25px; min-height: 60px;">Максимальная стабильность. Умный Aimbot, Silent Aim, базовый ESP. Идеально для слабых ПК.</p>
+      <button class="btn-copy" data-ver="lite" style="width: 100%; padding: 14px; background: rgba(96,165,250,0.1); color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.3s;">
+        Скопировать Loader
+      </button>
+    </div>
+
+    <!-- Aggressive -->
+    <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,42,42,0.2); border-radius: 20px; padding: 30px; transition: 0.3s; position: relative; overflow: hidden;" onmouseover="this.style.borderColor='rgba(255,42,42,0.6)'" onmouseout="this.style.borderColor='rgba(255,42,42,0.2)'">
+      <div style="position: absolute; top: 15px; right: -30px; background: var(--red); color: #fff; font-size: 10px; font-weight: 900; padding: 5px 35px; transform: rotate(45deg);">HOT</div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <span style="font-size: 22px; font-weight: 900; color: var(--red);">AGGRESSIVE</span>
+        <span style="background: rgba(255,42,42,0.1); color: var(--red); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;">v1.0</span>
+      </div>
+      <p style="color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 25px; min-height: 60px;">Максимальная мощь. Жёсткий Triggerbot, Aimbot с предсказанием, Wallhack и Fly.</p>
+      <button class="btn-copy" data-ver="aggressive" style="width: 100%; padding: 14px; background: rgba(255,42,42,0.15); color: var(--red); border: 1px solid rgba(255,42,42,0.4); border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.3s;">
+        Скопировать Loader
+      </button>
+    </div>
+
+    <!-- Free -->
+    <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 30px; transition: 0.3s;" onmouseover="this.style.borderColor='rgba(0,230,118,0.5)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <span style="font-size: 22px; font-weight: 900; color: var(--green);">FREE</span>
+        <span style="background: rgba(0,230,118,0.1); color: var(--green); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;">v1.0</span>
+      </div>
+      <p style="color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 25px; min-height: 60px;">Базовый ESP (квадраты) и Speed. Отличный старт для знакомства с софтом.</p>
+      <button class="btn-copy" data-ver="free" style="width: 100%; padding: 14px; background: rgba(0,230,118,0.1); color: var(--green); border: 1px solid rgba(0,230,118,0.3); border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.3s;">
+        Скопировать Loader
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Кнопка скачивания инжектора -->
+  <div style="text-align: center; margin-top: 30px;">
+    <a href="https://www.mediafire.com/file/sv00f7x077khyby/Zeus+0.6.24.zip/file" target="_blank" style="display: inline-block; padding: 16px 32px; background: linear-gradient(135deg, #d4a040, #f5d061); color: #000; border-radius: 12px; font-weight: 900; text-decoration: none; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 15px rgba(212,160,64,0.3); transition: 0.3s;">
+      📥 Скачать инжектор (ZIP)
+    </a>
+  </div>
+</div>
+
+<!-- СТАТИСТИКА -->
+<div style="width: 100%; background: var(--panel); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 28px; padding: 40px; margin-bottom: 30px; animation: fadeInUp 1s 0.2s backwards;">
+  <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 30px; display: flex; align-items: center; gap: 15px;">
+    <span style="width: 6px; height: 24px; background: var(--green); border-radius: 4px; box-shadow: 0 0 10px var(--green);"></span>
+    Live Статистика
+  </h2>
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+    <div style="text-align: center; padding: 25px; background: rgba(255,255,255,0.02); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+      <div style="font-size: 36px; font-weight: 900; color: var(--green);" id="stOnline">0</div>
+      <div style="font-size: 12px; color: var(--muted); text-transform: uppercase; margin-top: 5px;">Онлайн</div>
+    </div>
+    <div style="text-align: center; padding: 25px; background: rgba(255,255,255,0.02); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+      <div style="font-size: 36px; font-weight: 900; color: var(--accent);" id="stKeys">0</div>
+      <div style="font-size: 12px; color: var(--muted); text-transform: uppercase; margin-top: 5px;">Ключей</div>
+    </div>
+    <div style="text-align: center; padding: 25px; background: rgba(255,255,255,0.02); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+      <div style="font-size: 36px; font-weight: 900; color: #fff;" id="stUptime">—</div>
+      <div style="font-size: 12px; color: var(--muted); text-transform: uppercase; margin-top: 5px;">Аптайм</div>
+    </div>
+    <div style="text-align: center; padding: 25px; background: rgba(255,255,255,0.02); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+      <div style="font-size: 36px; font-weight: 900; color: #2a8fff;" id="stActs">0</div>
+      <div style="font-size: 12px; color: var(--muted); text-transform: uppercase; margin-top: 5px;">Активаций</div>
+    </div>
+  </div>
+</div>
+    <!-- ПРЕИМУЩЕСТВА -->
+    <div style="width: 100%; background: var(--panel); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 28px; padding: 40px; margin-bottom: 30px; animation: fadeInUp 1s 0.3s backwards;">
+      <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 30px; display: flex; align-items: center; gap: 15px;">
+        <span style="width: 6px; height: 24px; background: var(--red); border-radius: 4px; box-shadow: 0 0 10px var(--red);"></span>
+        Почему выбирают нас?
+      </h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        <div style="padding: 20px; background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+          <div style="font-size: 24px; margin-bottom: 10px;">⚡</div>
+          <h3 style="color: #fff; font-size: 16px; margin-bottom: 8px;">Без лагов</h3>
+          <p style="color: var(--muted); font-size: 13px; line-height: 1.5;">Скрипт оптимизирован так, что не просаживает FPS даже на слабых устройствах.</p>
+        </div>
+        <div style="padding: 20px; background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+          <div style="font-size: 24px; margin-bottom: 10px;">🛡</div>
+          <h3 style="color: #fff; font-size: 16px; margin-bottom: 8px;">Обход античитов</h3>
+          <p style="color: var(--muted); font-size: 13px; line-height: 1.5;">Используем продвинутые методы скрытия следов для минимизации риска бана.</p>
+        </div>
+        <div style="padding: 20px; background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+          <div style="font-size: 24px; margin-bottom: 10px;">🔑</div>
+          <h3 style="color: #fff; font-size: 16px; margin-bottom: 8px;">HWID Привязка</h3>
+          <p style="color: var(--muted); font-size: 13px; line-height: 1.5;">Ключ привязывается к твоему устройству, защищая аккаунт от кражи.</p>
+        </div>
+        <div style="padding: 20px; background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+          <div style="font-size: 24px; margin-bottom: 10px;">💎</div>
+          <h3 style="color: #fff; font-size: 16px; margin-bottom: 8px;">Обновления</h3>
+          <p style="color: var(--muted); font-size: 13px; line-height: 1.5;">Каждую неделю добавляем новые функции и обходим новые патчи Byfron.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div style="width: 100%; background: var(--panel); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 28px; padding: 40px; margin-bottom: 30px; animation: fadeInUp 1s 0.4s backwards;">
+      <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 30px; display: flex; align-items: center; gap: 15px;">
+        <span style="width: 6px; height: 24px; background: var(--accent); border-radius: 4px; box-shadow: 0 0 10px var(--accent);"></span>
+        FAQ
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 15px;">
+        <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+          <h3 style="color: var(--red); font-size: 15px; margin-bottom: 8px;">Попадёт ли аккаунт в бан?</h3>
+          <p style="color: var(--muted); font-size: 13px; line-height: 1.6;">Софт обходит защиту, но 100% гарантии дать никто не может. Мы советуем использовать альт-аккаунты.</p>
+        </div>
+        <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+          <h3 style="color: var(--red); font-size: 15px; margin-bottom: 8px;">Где взять ключ?</h3>
+          <p style="color: var(--muted); font-size: 13px; line-height: 1.6;">В нашем Telegram-боте <a href="https://t.me/zeusikes_bot" style="color: var(--accent); text-decoration: none;">@zeusikes_bot</a>. Там же можно купить Premium.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ССЫЛКИ -->
+    <div style="width: 100%; background: var(--panel); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 28px; padding: 40px; animation: fadeInUp 1s 0.5s backwards;">
+      <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 20px;">Полезные ссылки</h2>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="https://t.me/noir_xis" target="_blank" style="flex: 1; min-width: 120px; text-align: center; padding: 15px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; transition: 0.3s;">Telegram</a>
+        <a href="shop.html" style="flex: 1; min-width: 120px; text-align: center; padding: 15px; background: rgba(140,90,255,0.1); border: 1px solid var(--accent); border-radius: 12px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; transition: 0.3s;">💎 Магазин</a>
+        <a href="docs.html" style="flex: 1; min-width: 120px; text-align: center; padding: 15px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; transition: 0.3s;">Документация</a>
+      </div>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer style="text-align: center; color: var(--muted); font-size: 13px; padding: 40px 0;">
+      Zeus-X © 2026 · Built for <a href="https://t.me/noir_xis" style="color: var(--red); text-decoration: none;">@cot3007</a>
+    </footer>
+  </div>
+
+  <!-- СКРИПТЫ -->
+  <script>
+    const SERVER = 'https://zeus-key-mjep.onrender.com';
+    const LOADER_URL = 'https://suspersuser-crypto.github.io/Zeus-key/loader.lua';
+
+    // 1. ГЕЙТ (Вход по ключу)
+    const gateScreen = document.getElementById('gateScreen');
+    const gateKeyInput = document.getElementById('gateKeyInput');
+    const gateBtn = document.getElementById('gateBtn');
+    const gateMsg = document.getElementById('gateMsg');
+
+    gateBtn.addEventListener('click', async function () {
+      const key = gateKeyInput.value.trim();
+      if (!key) return;
+      gateBtn.disabled = true;
+      gateBtn.textContent = 'Проверка...';
+      gateMsg.textContent = '';
+
+      try {
+        const r = await fetch(SERVER + '/check?token=' + encodeURIComponent(key) + '&hwid=web&username=web&ver=web');
+        const d = await r.json();
+        if (d.ok) {
+          gateMsg.style.color = '#00e676';
+          gateMsg.textContent = 'Доступ разрешён';
+          setTimeout(() => gateScreen.classList.add('hidden'), 600);
+        } else {
+          gateMsg.style.color = '#ff5555';
+          gateMsg.textContent = 'Ошибка: ' + (d.reason || 'неверный ключ');
+        }
+      } catch (e) {
+        gateMsg.style.color = '#ff5555';
+        gateMsg.textContent = 'Сервер недоступен';
+      }
+      gateBtn.disabled = false;
+      gateBtn.textContent = 'Разблокировать';
+    });
+
+    gateKeyInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') gateBtn.click(); });
+
+    // 2. РЕФЕРАЛКА (Сохранение приглашения)
+    const urlParams = new URLSearchParams(window.location.search);
+    const refCode = urlParams.get('ref');
+    if (refCode) localStorage.setItem('zeus_ref', refCode);
+
+    // 3. КОПИРОВАНИЕ ЛОАДЕРА
+    document.querySelectorAll('.btn-copy').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const ver = this.getAttribute('data-ver');
+        const code = `loadstring(game:HttpGet("${SERVER}/version?type=${ver}"))()`;
+        navigator.clipboard.writeText(code).then(() => {
+          const original = this.textContent;
+          this.textContent = 'Скопировано!';
+          setTimeout(() => { this.textContent = original; }, 2000);
+        });
+      });
+    });
+
+    // 4. СТАТИСТИКА СЕРВЕРА
+    async function loadStatus() {
+      try {
+        const r = await fetch(SERVER + '/status');
+        const d = await r.json();
+        if (d.ok) {
+          document.getElementById('stOnline').textContent = d.online_5min || 0;
+          document.getElementById('stKeys').textContent = d.active_keys || 0;
+          document.getElementById('stUptime').textContent = d.uptime_human || '—';
+          document.getElementById('stActs').textContent = d.total_activations || 0;
+        }
+      } catch (e) {}
+    }
+    loadStatus();
+    setInterval(loadStatus, 60000); // Обновление раз в минуту
+  </script>
+</body>
+</html>
