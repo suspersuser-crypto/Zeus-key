@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeus-X · Личный кабинет</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #030206; --panel: rgba(20,20,25,0.6); --border: rgba(140,90,255,0.2); --text: #fff; --muted: #8e8e99; --accent: #8c5aff; --green: #00e676; --red: #ff2a2a; }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; background-image: radial-gradient(circle at 50% 0%, rgba(140,90,255,0.15) 0%, transparent 60%); }
+  
+  .nav-bar { position: absolute; top: 20px; display: flex; gap: 10px; background: rgba(255,255,255,0.03); padding: 10px; border-radius: 16px; border: 1px solid var(--border); backdrop-filter: blur(10px); }
+  .nav-btn { padding: 10px 20px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; border-radius: 10px; transition: 0.3s; }
+  .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .nav-btn.active { background: var(--accent); color: #fff; box-shadow: 0 0 15px rgba(140,90,255,0.4); }
+
+  .container { width: 100%; max-width: 600px; background: var(--panel); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 24px; padding: 40px; margin-top: 80px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+  h1 { text-align: center; margin-bottom: 30px; font-weight: 900; color: var(--accent); font-size: 28px; }
+  .input-group { margin-bottom: 20px; }
+  input { width: 100%; padding: 15px; background: rgba(0,0,0,0.5); border: 1px solid var(--border); border-radius: 12px; color: white; font-size: 15px; outline: none; transition: 0.3s; }
+  input:focus { border-color: var(--accent); box-shadow: 0 0 15px rgba(140,90,255,0.3); }
+  .btn { width: 100%; padding: 15px; background: var(--accent); border: none; border-radius: 12px; color: white; font-weight: 800; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(140,90,255,0.4); }
+  .btn-green { background: linear-gradient(135deg, #1a6b40, #00e676); color: #000; }
+  .btn-red { background: linear-gradient(135deg, #6b1a1a, #ff2a2a); }
+  .row { display: flex; justify-content: space-between; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; margin-bottom: 10px; font-size: 14px; }
+  .row span:first-child { color: var(--muted); }
+  #profile { display: none; }
+  .msg { text-align: center; margin-top: 10px; font-size: 13px; font-weight: 600; }
+  
+  /* Реферальный блок */
+  .ref-box { margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 16px; }
+  .ref-box h3 { font-size: 16px; margin-bottom: 10px; color: #fff; }
+  .ref-row { display: flex; gap: 10px; margin-top: 10px; }
+  .ref-row input { flex-grow: 1; padding: 10px; font-size: 12px; }
+  .ref-row button { padding: 10px 20px; font-size: 12px; width: auto; }
+</style>
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <a href="index.html" class="nav-btn">Главная</a>
+    <a href="shop.html" class="nav-btn">💎 Магазин</a>
+    <a href="dashboard.html" class="nav-btn active">👤 Кабинет</a>
+    <a href="docs.html" class="nav-btn">📖 Docs</a>
+  </nav>
+
+  <div class="container">
+    <h1>Личный кабинет</h1>
+    
+    <!-- Экран входа -->
+    <div id="login-section">
+      <div class="input-group">
+        <input type="text" id="keyInput" placeholder="Введите ваш ключ (VANTA-...)" autocomplete="off">
+      </div>
+      <button class="btn" id="checkBtn">Проверить статус</button>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <!-- Профиль -->
+    <div id="profile">
+      <div class="row"><span>Ключ</span><span id="pKey" style="font-family: monospace; color: var(--accent);">—</span></div>
+      <div class="row"><span>Статус</span><span id="pStatus" style="font-weight: bold;">—</span></div>
+      <div class="row"><span>Осталось дней</span><span id="pDays" style="font-weight: bold; color: var(--green);">—</span></div>
+      <div class="row"><span>HWID</span><span id="pHwid" style="font-family: monospace;">—</span></div>
+      
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button class="btn btn-red" id="resetHwidBtn">Сбросить HWID</button>
+        <button class="btn" id="logoutBtn" style="background: rgba(255,255,255,0.1);">Выйти</button>
+      </div>
+
+      <!-- Реферальная система -->
+      <div class="ref-box">
+        <h3>🤝 Партнерская программа</h3>
+        <p style="color: var(--muted); font-size: 12px; margin-bottom: 10px;">Приглашай друзей и получай +3 дня к ключу за каждого!</p>
+        <div class="ref-row">
+          <input type="text" id="refLink" readonly>
+          <button class="btn" onclick="copyRefLink()">Копировать</button>
+        </div>
+        <div style="margin-top: 15px; font-size: 13px; color: var(--muted);">
+          Приглашено: <span id="refCount" style="color: var(--green); font-weight: bold;">0</span> | 
+          Заработано дней: <span id="refEarned" style="color: var(--green); font-weight: bold;">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const SERVER = 'https://zeus-key-mjep.onrender.com';
+  const keyInput = document.getElementById('keyInput');
+  const checkBtn = document.getElementById('checkBtn');
+  const msg = document.getElementById('msg');
+  let currentKey = "";
+
+  checkBtn.addEventListener('click', async () => {
+    const key = keyInput.value.trim();
+    if (!key) return;
+    checkBtn.disabled = true; checkBtn.textContent = 'Загрузка...';
+    msg.textContent = '';
+    
+    try {
+      const res = await fetch(SERVER + '/user/info?token=' + encodeURIComponent(key));
+      const data = await res.json();
+      if (!data.ok) throw new Error('Ключ не найден');
+      
+      currentKey = key;
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('profile').style.display = 'block';
+      document.getElementById('pKey').textContent = key;
+      
+      const statusEl = document.getElementById('pStatus');
+      if (data.banned) { statusEl.textContent = 'Забанен'; statusEl.style.color = 'var(--red)'; }
+      else if (data.expired) { statusEl.textContent = 'Истёк'; statusEl.style.color = 'var(--red)'; }
+      else { statusEl.textContent = 'Активен'; statusEl.style.color = 'var(--green)'; }
+      
+      document.getElementById('pDays').textContent = data.days_left + ' дн.';
+      document.getElementById('pHwid').textContent = data.hwid ? data.hwid.substring(0, 12) + '...' : 'Не привязан';
+      
+      loadReferral(); // Загружаем рефку
+      
+    } catch (e) {
+      msg.style.color = 'var(--red)';
+      msg.textContent = 'Ошибка: ' + e.message;
+    }
+    checkBtn.disabled = false; checkBtn.textContent = 'Проверить статус';
+  });
+
+  // Сброс HWID
+  document.getElementById('resetHwidBtn').addEventListener('click', async () => {
+    if (!currentKey) return;
+    if (!confirm('Сбросить HWID?')) return;
+    try {
+      const res = await fetch(SERVER + '/hwid_reset?token=' + encodeURIComponent(currentKey));
+      const data = await res.json();
+      if (data.ok && data.reset) {
+        alert('HWID успешно сброшен!');
+        document.getElementById('pHwid').textContent = 'Не привязан';
+      } else if (data.ok && !data.reset) {
+        alert('Сброс будет доступен через ' + data.days_left + ' дн.');
+      }
+    } catch(e) { alert('Ошибка сервера'); }
+  });
+
+  // Рефералка
+  async function loadReferral() {
+    if (!currentKey) return;
+    try {
+      const res = await fetch(SERVER + '/referral/info?token=' + encodeURIComponent(currentKey));
+      const data = await res.json();
+      if (data.ok) {
+        document.getElementById('refCount').textContent = data.count;
+        document.getElementById('refEarned').textContent = data.earned_days;
+        
+        const url = new URL(window.location.href);
+        url.pathname = url.pathname.replace('dashboard.html', 'index.html');
+        url.searchParams.set('ref', currentKey);
+        document.getElementById('refLink').value = url.toString();
+      }
+    } catch(e) {}
+  }
+
+  function copyRefLink() {
+    const input = document.getElementById('refLink');
+    input.select();
+    document.execCommand('copy');
+    alert('Ссылка скопирована!');
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    currentKey = "";
+    document.getElementById('login-section').style.display = 'block';
+    document.getElementById('profile').style.display = 'none';
+    document.getElementById('keyInput').value = "";
+  });
+</script>
+</body>
+</html>
