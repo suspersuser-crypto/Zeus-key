@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeus-X · Premium Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-color: #030206;
+    --accent: #8c5aff;
+    --accent-glow: rgba(140, 90, 255, 0.4);
+    --text-main: #ffffff;
+    --text-muted: #8e8e99;
+    --green: #00e676;
+    --red: #ff2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ЖИВОЙ АНИМИРОВАННЫЙ ФОН */
+  .bg-glow { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; background: radial-gradient(circle at 50% 0%, #1a0b2e 0%, var(--bg-color) 70%); }
+  .orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.5; animation: float 20s infinite ease-in-out alternate; }
+  .orb-1 { width: 400px; height: 400px; background: #8c5aff; top: -10%; left: 10%; animation-delay: 0s; }
+  .orb-2 { width: 300px; height: 300px; background: #ff2a2a; top: 40%; right: -5%; animation-delay: -5s; }
+  .orb-3 { width: 500px; height: 500px; background: #2a8fff; bottom: -20%; left: 30%; animation-delay: -10s; }
+  @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(50px, 100px) scale(1.2); } }
+
+  /* ШАПКА С БЕГУЩЕЙ СТРОКОЙ */
+  .marquee-wrap { width: 100%; background: rgba(140,90,255,0.1); border-bottom: 1px solid rgba(140,90,255,0.2); padding: 8px 0; overflow: hidden; position: relative; z-index: 10; backdrop-filter: blur(10px); }
+  .marquee { display: inline-block; white-space: nowrap; animation: marquee 25s linear infinite; font-size: 13px; font-weight: 600; color: #b482ff; }
+  @keyframes marquee { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
+
+  /* ТАЙМЕР СКИДОК */
+  .sale-banner { margin-top: 20px; background: rgba(255,42,42,0.1); border: 1px solid rgba(255,42,42,0.3); padding: 10px 20px; border-radius: 12px; display: flex; align-items: center; gap: 10px; animation: pulseRed 2s infinite alternate; }
+  @keyframes pulseRed { 0% { box-shadow: 0 0 10px rgba(255,42,42,0.1); } 100% { box-shadow: 0 0 20px rgba(255,42,42,0.3); } }
+  .sale-timer { font-family: monospace; font-size: 18px; font-weight: 900; color: var(--red); }
+
+  /* КОНТЕЙНЕР */
+  .container { width: 100%; max-width: 1200px; padding: 40px 20px 80px; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
+
+  /* ЗАГОЛОВОК */
+  .header { text-align: center; margin-bottom: 40px; position: relative; }
+  .online-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.3); color: var(--green); padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; margin-bottom: 20px; }
+  .online-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); animation: pulseDot 1.5s infinite; }
+  @keyframes pulseDot { 0% { transform: scale(0.95); opacity: 0.5; } 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.5; } }
+
+  .logo { font-family: 'Syncopate', sans-serif; font-size: 52px; font-weight: 900; letter-spacing: 2px; background: linear-gradient(90deg, #fff, #b482ff, #ff5555, #fff); background-size: 300% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientMove 5s linear infinite; margin-bottom: 10px; }
+  @keyframes gradientMove { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+  .subtitle { font-size: 14px; color: var(--text-muted); letter-spacing: 4px; text-transform: uppercase; }
+
+  /* СЕТКА ТАРИФОВ */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; width: 100%; perspective: 1000px; }
+
+  /* КАРТОЧКИ */
+  .glass-card { position: relative; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 40px 30px; display: flex; flex-direction: column; transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); overflow: hidden; }
+  .glass-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent); transform: skewX(-25deg); transition: 0.5s; }
+  .glass-card:hover { transform: translateY(-10px) scale(1.02); border-color: rgba(140, 90, 255, 0.4); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 40px var(--accent-glow) inset; background: rgba(255, 255, 255, 0.05); }
+  .glass-card:hover::before { left: 200%; transition: 0.7s ease-in-out; }
+  .glass-card.premium { border-color: rgba(140, 90, 255, 0.5); box-shadow: 0 0 30px rgba(140, 90, 255, 0.15); }
+  
+  .badge { position: absolute; top: 20px; right: 20px; background: var(--accent); color: white; font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; letter-spacing: 1px; }
+  .card-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .card-price { font-size: 42px; font-weight: 900; color: var(--accent); margin-bottom: 20px; display: flex; align-items: baseline; gap: 5px; }
+  .card-price span { font-size: 14px; color: var(--text-muted); font-weight: 500; text-transform: lowercase; }
+  .card-features { list-style: none; margin-bottom: 30px; flex-grow: 1; }
+  .card-features li { font-size: 14px; color: #ccc; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .card-features li svg { width: 16px; height: 16px; fill: var(--accent); flex-shrink: 0; }
+
+  /* КНОПКИ */
+  .pay-buttons { display: flex; flex-direction: column; gap: 10px; }
+  .btn-buy { width: 100%; padding: 16px; border-radius: 12px; border: none; cursor: pointer; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; background: rgba(255, 255, 255, 0.1); color: white; transition: 0.3s; text-decoration: none; text-align: center; display: block; }
+  .btn-buy:hover { background: rgba(255, 255, 255, 0.2); }
+  .btn-buy.primary { background: linear-gradient(135deg, #6b3fc2, #8c5aff); box-shadow: 0 4px 15px rgba(140, 90, 255, 0.4); }
+  .btn-buy.primary:hover { box-shadow: 0 8px 25px rgba(140, 90, 255, 0.6); transform: translateY(-2px); }
+</style>
+</head>
+<body>
+
+  <!-- Бегущая строка -->
+  <div class="marquee-wrap">
+    <div class="marquee">
+      🔥 User_991 только что купил Premium 30 дней | 🟢 User_12 активировал ключ | ⚡️ User_44 сбросил HWID | 💎 User_777 купил Premium Навсегда | 🔥 User_101 только что купил Lite 3 дня
+    </div>
+  </div>
+
+  <!-- Анимированный фон -->
+  <div class="bg-glow">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Шапка -->
+    <div class="sale-banner">
+      <span>🔥 <b>СКИДКА 30%</b> сгорит через:</span>
+      <span class="sale-timer" id="timer">00:00:00</span>
+    </div>
+
+    <div class="header">
+      <div class="online-badge">
+        <div class="online-dot"></div>
+        <span id="onlineCount">1248</span> игроков онлайн
+      </div>
+      <h1 class="logo">ZEUS-X</h1>
+      <p class="subtitle">Elevate your limits</p>
+    </div>
+
+    <!-- ТАРИФЫ -->
+    <div class="pricing-grid">
+      
+      <!-- ТАРИФ 1 -->
+      <div class="glass-card">
+        <h3 class="card-title">Пробный</h3>
+        <div class="card-price">99 <span>₽ / 3 дня</span></div>
+        <ul class="card-features">
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Доступ к Lite версии</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Aimbot & Silent Aim</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Базовый ESP</li>
+        </ul>
+        <div class="pay-buttons">
+          <a href="https://t.me/zeusikes_bot?start=buy_99" class="btn-buy primary">⭐ Оплатить звёздами</a>
+          <a href="https://t.me/cot3007" target="_blank" class="btn-buy" style="background: rgba(255,255,255,0.05); font-size: 12px;">✉️ Написать @cot3007</a>
+        </div>
+      </div>
+
+      <!-- ТАРИФ 2 (Выгодный) -->
+      <div class="glass-card premium">
+        <div class="badge">Топ выбор</div>
+        <h3 class="card-title">Выгодный</h3>
+        <div class="card-price">499 <span>₽ / 30 дней</span></div>
+        <ul class="card-features">
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Всё из Lite версии</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Aggressive (Жёсткий)</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Triggerbot</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Приоритетная поддержка</li>
+        </ul>
+        <div class="pay-buttons">
+          <a href="https://t.me/zeusikes_bot?start=buy_499" class="btn-buy primary">⭐ Оплатить звёздами</a>
+          <a href="https://t.me/cot3007" target="_blank" class="btn-buy" style="background: rgba(255,255,255,0.05); font-size: 12px;">✉️ Написать @cot3007</a>
+        </div>
+      </div>
+
+      <!-- ТАРИФ 3 (Навсегда) -->
+      <div class="glass-card">
+        <h3 class="card-title">Навсегда</h3>
+        <div class="card-price">1499 <span>₽ / lifetime</span></div>
+        <ul class="card-features">
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Все версии навсегда</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Личный HWID-сброс</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Закрытые бета-тесты</li>
+        </ul>
+        <div class="pay-buttons">
+          <a href="https://t.me/zeusikes_bot?start=buy_1499" class="btn-buy primary">⭐ Оплатить звёздами</a>
+          <a href="https://t.me/cot3007" target="_blank" class="btn-buy" style="background: rgba(255,255,255,0.05); font-size: 12px;">✉️ Написать @cot3007</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<!-- ТАБЛИЦА СРАВНЕНИЯ -->
+<div style="width: 100%; max-width: 800px; margin: 80px auto 0; text-align: center;">
+  <h2 style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 30px;">Что ты получаешь?</h2>
+  
+  <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; overflow: hidden; backdrop-filter: blur(20px);">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead>
+        <tr style="background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <th style="padding: 20px; color: var(--text-muted); font-size: 13px; text-transform: uppercase;">Функция</th>
+          <th style="padding: 20px; text-align: center; color: var(--text-muted); font-size: 13px; text-transform: uppercase; width: 120px;">Free</th>
+          <th style="padding: 20px; text-align: center; color: var(--accent); font-size: 13px; text-transform: uppercase; width: 120px;">Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 18px 20px; color: #ccc; font-size: 14px;">Aimbot & Silent Aim</td>
+          <td style="text-align: center; color: var(--red); font-size: 18px;">✖</td>
+          <td style="text-align: center; color: var(--green); font-size: 18px;">✔</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 18px 20px; color: #ccc; font-size: 14px;">Triggerbot (Мгновенный выстрел)</td>
+          <td style="text-align: center; color: var(--red); font-size: 18px;">✖</td>
+          <td style="text-align: center; color: var(--green); font-size: 18px;">✔</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 18px 20px; color: #ccc; font-size: 14px;">Базовый ESP (Квадраты)</td>
+          <td style="text-align: center; color: var(--green); font-size: 18px;">✔</td>
+          <td style="text-align: center; color: var(--green); font-size: 18px;">✔</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 18px 20px; color: #ccc; font-size: 14px;">Skeleton & Chams (Продвинутый ESP)</td>
+          <td style="text-align: center; color: var(--red); font-size: 18px;">✖</td>
+          <td style="text-align: center; color: var(--green); font-size: 18px;">✔</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 18px 20px; color: #ccc; font-size: 14px;">Fly, Noclip, Speed</td>
+          <td style="text-align: center; color: var(--red); font-size: 18px;">✖</td>
+          <td style="text-align: center; color: var(--green); font-size: 18px;">✔</td>
+        </tr>
+        <tr>
+          <td style="padding: 18px 20px; color: #ccc; font-size: 14px;">Обход анти-чита (Byfron)</td>
+          <td style="text-align: center; color: var(--red); font-size: 18px;">✖</td>
+          <td style="text-align: center; color: var(--green); font-size: 18px;">✔</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ОТЗЫВЫ -->
+<div style="width: 100%; max-width: 1000px; margin-top: 80px;">
+  <h2 style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 30px; text-align: center;">Отзывы игроков</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+    
+    <div class="glass-card" style="padding: 25px;">
+      <div style="color: #ffd700; font-size: 18px; margin-bottom: 10px;">★★★★★</div>
+      <p style="color: #ccc; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">"Сижу с этим софтом уже второй месяц. Aimbot просто в голову, триггер не палится. За баны не слышал."</p>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 32px; height: 32px; background: rgba(140,90,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: bold;">R</div>
+        <span style="color: #fff; font-size: 13px; font-weight: 600;">@Rick_Sanchez</span>
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding: 25px;">
+      <div style="color: #ffd700; font-size: 18px; margin-bottom: 10px;">★★★★★</div>
+      <p style="color: #ccc; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">"Купил на 30 дней, не пожалел. Особенно радует Fly и ESP со скелетом. Разработчик отвечает быстро."</p>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 32px; height: 32px; background: rgba(255,42,42,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--red); font-weight: bold;">M</div>
+        <span style="color: #fff; font-size: 13px; font-weight: 600;">@Morty_2077</span>
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding: 25px;">
+      <div style="color: #ffd700; font-size: 18px; margin-bottom: 10px;">★★★★☆</div>
+      <p style="color: #ccc; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">"Взял бесплатную версию на 3 дня попробовать. Квадратики и спид есть, но без аимбота скучновато. Беру премиум!"</p>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 32px; height: 32px; background: rgba(42,143,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2a8fff; font-weight: bold;">J</div>
+        <span style="color: #fff; font-size: 13px; font-weight: 600;">@John_Wick</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ГАРАНТИЯ -->
+<div style="width: 100%; max-width: 800px; margin-top: 60px; background: rgba(0,230,118,0.05); border: 1px solid rgba(0,230,118,0.2); border-radius: 20px; padding: 30px; display: flex; align-items: center; gap: 20px;">
+  <div style="font-size: 40px;">🛡</div>
+  <div>
+    <h3 style="color: var(--green); font-size: 18px; font-weight: 800; margin-bottom: 5px;">Гарантия качества</h3>
+    <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">Если возникли проблемы с активацией или работой софта — мы бесплатно заменим ключ или вернем звёзды. Техподдержка работает 24/7.</p>
+  </div>
+</div>
+    <!-- FAQ -->
+    <div style="width: 100%; max-width: 800px; margin-top: 80px;">
+      <h2 style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 30px; text-align: center;">Частые вопросы</h2>
+      
+      <div style="display: flex; flex-direction: column; gap: 15px;">
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px;">
+          <div style="color: #fff; font-weight: 600; font-size: 16px; margin-bottom: 8px;">Как активировать ключ?</div>
+          <div style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">Скопируй ключ из бота или личного кабинета, зайди на наш сайт в раздел "Гейт" (главная страница), вставь ключ в поле ввода и нажми "Разблокировать".</div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px;">
+          <div style="color: #fff; font-weight: 600; font-size: 16px; margin-bottom: 8px;">Меня забанят?</div>
+          <div style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">Софт использует обход античита, но 100% гарантии никто не даст. Рекомендуем использовать альт-аккаунты и не играть в наглую на основном.</div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px;">
+          <div style="color: #fff; font-weight: 600; font-size: 16px; margin-bottom: 8px;">Что делать, если HWID не подходит?</div>
+          <div style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">Зайди в личный кабинет на сайте и нажми "Сбросить HWID". Это отвяжет ключ от старого устройства.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <div style="margin-top: 80px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); width: 100%; text-align: center; color: var(--text-muted); font-size: 12px; padding-bottom: 40px;">
+      Zeus-X © 2026 · Сделано для доминирования в Roblox
+    </div>
+
+  </div> <!-- Конец container -->
+
+  <!-- ПЛАВАЮЩАЯ КНОПКА ПОДДЕРЖКИ -->
+  <a href="https://t.me/cot3007" target="_blank" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: linear-gradient(135deg, #2a8fff, #8c5aff); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 10px 20px rgba(140,90,255,0.4); z-index: 100; text-decoration: none; transition: 0.3s; animation: floatBtn 3s infinite ease-in-out;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.11.03-1.88 1.2-5.31 3.5-.5.34-.95.51-1.35.5-.45-.01-1.31-.25-1.95-.46-.78-.26-1.4-.4-1.35-.85.03-.23.35-.47.96-.72 3.79-1.65 6.32-2.74 7.58-3.26 3.61-1.5 4.36-1.76 4.85-1.77.11 0 .35.03.5.15.13.1.17.24.18.35.01.11.02.34.01.45z"/></svg>
+  </a>
+
+  <!-- СКРИПТЫ -->
+  <script>
+    // 1. Живой счетчик онлайна
+    let online = 1248;
+    setInterval(() => {
+      // Рандомно прибавляем или отнимаем людей
+      const change = Math.floor(Math.random() * 9) - 4; // от -4 до +4
+      online += change;
+      document.getElementById('onlineCount').innerText = online;
+    }, 3000); // Обновляется каждые 3 секунды
+
+    // 2. Таймер скидок (начинается с 15 минут и идет вниз)
+    let timeLeft = 15 * 60; // 15 минут в секундах
+    const timerElement = document.getElementById('timer');
+
+    setInterval(() => {
+      if (timeLeft <= 0) {
+        timeLeft = 15 * 60; // Сбрасываем таймер обратно на 15 минут (бесконечная скидка)
+      }
+      timeLeft--;
+      
+      const hours = Math.floor(timeLeft / 3600);
+      const minutes = Math.floor((timeLeft % 3600) / 60);
+      const seconds = timeLeft % 60;
+      
+      // Красивое форматирование (00:00:00)
+      timerElement.innerText = 
+        `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }, 1000); // Тикает каждую секунду
+  </script>
+
+  <!-- Анимация для пульсации кнопки поддержки -->
+  <style>
+    @keyframes floatBtn {
+      0% { box-shadow: 0 0 0 0 rgba(140,90,255,0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(140,90,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(140,90,255,0); }
+    }
+  </style>
+</body>
+</html>
