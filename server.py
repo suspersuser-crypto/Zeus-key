@@ -13,11 +13,11 @@ from telebot import types
 # ==========================================
 # НАСТРОЙКИ
 # ==========================================
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "9002915128:AAGBiAw8tHHVlFYfL0QKV3C0-j99dScbX5U").strip()
 DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 ADMIN_ID = int(os.environ.get("ADMIN_ID", "8882559913"))
-ADMIN_LOGIN = os.environ.get("ADMIN_LOGIN", "admin")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
+ADMIN_LOGIN = os.environ.get("ADMIN_LOGIN", "zeuxelss")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "z3uxint")
 ADMIN_KEY = os.environ.get("ADMIN_KEY", "zeushack")
 MAX_ACTIVATIONS = 50
 
