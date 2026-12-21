@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeus-X — Premium Cheat for Roblox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05040b;
+    --accent:#b482ff;
+    --accent2:#7a4dff;
+    --accent3:#e5d4ff;
+    --text:#f4efff;
+    --dim:#a396cc;
+    --green:#7dffb0;
+    --red:#ff5c7a;
+    --yellow:#ffd166;
+    --glass:rgba(26,19,46,.42);
+    --glass-strong:rgba(26,19,46,.62);
+    --border:rgba(180,130,255,.22);
+    --border-strong:rgba(180,130,255,.45);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{height:100%}
+  body{
+    font-family:Inter,system-ui,sans-serif;
+    background:#05040b;
+    color:var(--text);
+    min-height:100%;
+    padding:0 20px 60px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* Живой фон: блобы + сетка */
+  .bg-layer{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite}
+  .blob.b1{width:520px;height:520px;background:#7a4dff;top:-140px;left:-120px}
+  .blob.b2{width:460px;height:460px;background:#b482ff;top:20%;right:-160px;animation-delay:-6s}
+  .blob.b3{width:420px;height:420px;background:#4d2dff;bottom:-160px;left:30%;animation-delay:-12s}
+  @keyframes drift{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(60px,-40px) scale(1.08)}
+    66%{transform:translate(-50px,50px) scale(.95)}
+  }
+  .grid-overlay{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(180,130,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(180,130,255,.06) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at 50% 0%, black 30%, transparent 80%);
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+
+  /* HEADER — стекло */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:14px;flex-wrap:wrap;
+    margin:0 -20px 26px;padding:16px 22px;
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,7,22,.55);
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    border-bottom:1px solid rgba(180,130,255,.12);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:46px;height:46px;border-radius:14px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;
+    box-shadow:0 8px 28px rgba(122,77,255,.5), inset 0 1px 0 rgba(255,255,255,.3);
+    position:relative;overflow:hidden;
+  }
+  .logo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+    transform:translateX(-100%);animation:shine 3.6s infinite;
+  }
+  @keyframes shine{to{transform:translateX(100%)}}
+  .brand h1{font-size:21px;font-weight:900;letter-spacing:.4px}
+  .brand p{font-size:11px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav a{
+    color:var(--dim);text-decoration:none;font-size:13px;font-weight:600;
+    padding:9px 14px;border-radius:11px;border:1px solid transparent;
+    transition:.25s;
+  }
+  nav a:hover{color:#fff;background:rgba(180,130,255,.12);border-color:var(--border)}
+  nav a.active{
+    color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 8px 22px rgba(122,77,255,.45);
+  }
+
+  /* HERO — стекло + свет */
+  .hero{
+    position:relative;
+    border:1px solid var(--border);
+    border-radius:30px;
+    padding:52px 44px;
+    margin-bottom:28px;
+    background:linear-gradient(135deg, rgba(34,24,58,.62), rgba(14,10,26,.55));
+    backdrop-filter:blur(22px) saturate(160%);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    box-shadow:0 30px 80px rgba(60,30,140,.35), inset 0 1px 0 rgba(255,255,255,.06);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(700px 400px at 80% 0%, rgba(180,130,255,.35), transparent 60%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:-1px;border-radius:30px;
+    background:linear-gradient(135deg, rgba(180,130,255,.4), transparent 40%, transparent 60%, rgba(122,77,255,.35));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    padding:1px;pointer-events:none;opacity:.6;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
+    color:var(--green);background:rgba(125,255,176,.10);
+    border:1px solid rgba(125,255,176,.28);padding:7px 14px;border-radius:999px;
+    margin-bottom:20px;letter-spacing:.4px;
+    backdrop-filter:blur(8px);
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .hero h2{
+    font-size:clamp(28px,4.8vw,48px);line-height:1.08;margin-bottom:18px;
+    font-weight:900;letter-spacing:-.6px;max-width:780px;
+    position:relative;z-index:1;
+  }
+  .hero h2 .grad{
+    background:linear-gradient(90deg,#e5d4ff,#b482ff,#7a4dff,#e5d4ff);
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradmove 6s linear infinite;
+  }
+  @keyframes gradmove{to{background-position:300% 0}}
+  .hero p{
+    color:var(--dim);max-width:660px;line-height:1.7;font-size:15.5px;margin-bottom:28px;
+    position:relative;z-index:1;
+  }
+  .row{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 24px;border-radius:13px;font-weight:700;font-size:14px;
+    text-decoration:none;cursor:pointer;border:0;transition:.25s;
+    position:relative;overflow:hidden;
+  }
+  .btn.primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;
+    box-shadow:0 14px 36px rgba(122,77,255,.55), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn.primary:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  .btn.ghost{
+    background:rgba(180,130,255,.10);color:var(--text);
+    border:1px solid var(--border);
+    backdrop-filter:blur(12px);
+  }
+  .btn.ghost:hover{background:rgba(180,130,255,.2);border-color:var(--border-strong);transform:translateY(-2px)}
+  .btn::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);
+    transform:translateX(-120%);transition:.5s;
+  }
+  .btn:hover::before{transform:translateX(120%)}
+
+  /* FEATURE CARDS — glass + 3D tilt */
+  .features{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:16px;margin-bottom:34px;
+  }
+  .feat{
+    position:relative;border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;
+    background:var(--glass);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    transition:transform .25s ease, border-color .25s, box-shadow .25s;
+    overflow:hidden;
+    transform-style:preserve-3d;
+  }
+  .feat::before{
+    content:"";position:absolute;inset:0;border-radius:var(--radius);
+    background:radial-gradient(400px 200px at var(--mx,50%) var(--my,50%), rgba(180,130,255,.22), transparent 60%);
+    opacity:0;transition:.3s;pointer-events:none;
+  }
+  .feat:hover{
+    transform:translateY(-6px);
+    border-color:var(--border-strong);
+    box-shadow:0 24px 60px rgba(60,30,140,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .feat:hover::before{opacity:1}
+  .feat .ic{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(180,130,255,.28),rgba(122,77,255,.15));
+    border:1px solid var(--border);margin-bottom:16px;font-size:24px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 8px 22px rgba(122,77,255,.25);
+  }
+  .feat h3{font-size:16px;font-weight:800;margin-bottom:8px;letter-spacing:.2px}
+  .feat p{font-size:13.5px;color:var(--dim);line-height:1.6}
+
+  /* SECTION TITLE */
+  .section-title{
+    font-size:22px;font-weight:900;margin:40px 0 8px;
+    display:flex;align-items:center;gap:10px;letter-spacing:.3px;
+  }
+  .section-title::before{
+    content:"";width:4px;height:22px;border-radius:4px;
+    background:linear-gradient(180deg,var(--accent),var(--accent2));
+    box-shadow:0 0 16px rgba(180,130,255,.7);
+  }
+  .section-sub{color:var(--dim);font-size:13.5px;margin:0 0 18px 14px}
+
+  /* COPY BLOCKS */
+  .copy-block{
+    border:1px solid var(--border);border-radius:18px;overflow:hidden;
+    background:rgba(10,8,20,.65);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    margin-bottom:14px;transition:.25s;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .copy-block:hover{border-color:var(--border-strong);box-shadow:0 14px 40px rgba(60,30,140,.35), inset 0 1px 0 rgba(255,255,255,.08)}
+  .copy-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 18px;background:rgba(180,130,255,.08);
+    border-bottom:1px solid rgba(180,130,255,.14);
+    font-size:12px;color:var(--dim);letter-spacing:.5px;text-transform:uppercase;font-weight:700;
+  }
+  .copy-body{
+    padding:18px;font-family:"JetBrains Mono",monospace;font-size:13.5px;
+    color:#ede1ff;word-break:break-all;line-height:1.65;
+  }
+  .copy-btn{
+    background:rgba(180,130,255,.16);border:1px solid var(--border);
+    color:var(--text);border-radius:10px;padding:8px 14px;font-size:12px;
+    cursor:pointer;font-weight:700;transition:.2s;font-family:inherit;
+    backdrop-filter:blur(8px);
+  }
+  .copy-btn:hover{background:rgba(180,130,255,.3);border-color:var(--border-strong);transform:translateY(-1px)}
+  .copy-btn.ok{background:rgba(125,255,176,.2);border-color:rgba(125,255,176,.5);color:var(--green)}
+
+  /* FOOTER */
+  .footer{
+    margin-top:52px;padding:26px 0;border-top:1px solid rgba(180,130,255,.12);
+    color:var(--dim);font-size:12.5px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .footer a{color:var(--accent);text-decoration:none;font-weight:600}
+  .footer a:hover{text-decoration:underline}
+
+  /* TOAST */
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(28px);
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;font-weight:700;font-size:13.5px;padding:14px 24px;border-radius:13px;
+    opacity:0;pointer-events:none;transition:.3s;z-index:99;
+    box-shadow:0 18px 44px rgba(122,77,255,.55), inset 0 1px 0 rgba(255,255,255,.25);
+    display:flex;align-items:center;gap:9px;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:720px){
+    body{padding:0 14px 40px}
+    header{margin:0 -14px 18px;padding:14px}
+    .hero{padding:32px 24px;border-radius:24px}
+    .hero h2{font-size:26px}
+    .brand h1{font-size:18px}
+    nav a{padding:8px 11px;font-size:12px}
+    .feat{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>
+        <h1>Zeus-X</h1>
+        <p>premium cheat for roblox</p>
+      </div>
+    </div>
+    <nav>
+      <a class="active" href="index.html">Главная</a>
+      <a href="shop.html">Магазин</a>
+      <a href="docs.html">Документация</a>
+      <a href="dashboard.html">Дашборд</a>
+      <a href="admin_panel.html">Админка</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge"><span class="dot"></span> online · v3.4 lite</div>
+    <h2>Читы для Roblox с <span class="grad">человеко-подобным аимом</span> и полным контролем</h2>
+    <p>Zeus-X Lite — Aim, Silent Aim, Triggerbot, ESP со скелетом, Chams, Wallhack, Noclip, Fly, Long Jump, HUD, Keybinds и конфиги. Всё в одном скрипте, работает через Delta.</p>
+    <div class="row">
+      <a class="btn primary" href="shop.html">💎 Купить Premium</a>
+      <a class="btn ghost" href="docs.html">📖 Инструкция</a>
+    </div>
+  </section>
+
+  <div class="features">
+    <div class="feat">
+      <div class="ic">🎯</div>
+      <h3>Aim & Silent</h3>
+      <p>Плавное наведение, human-кривая, prediction, hit-priority, silent через FireServer.</p>
+    </div>
+    <div class="feat">
+      <div class="ic">👁</div>
+      <h3>ESP / Chams</h3>
+      <p>Box, health, name, distance, tracer, skeleton, chams, off-screen arrows, distance rings.</p>
+    </div>
+    <div class="feat">
+      <div class="ic">⚡</div>
+      <h3>Movement</h3>
+      <p>Noclip, Fly (3 режима), Long Jump, Anti-Fall, Auto-Climb.</p>
+    </div>
+    <div class="feat">
+      <div class="ic">🧠</div>
+      <h3>Anti-detect</h3>
+      <p>Fake reaction, miss chance, kick warning, suspicious check, HWID-привязка.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Запуск</div>
+  <div class="section-sub">Скопируй и вставь в Delta Executor</div>
+
+  <div class="copy-block">
+    <div class="copy-head">
+      <span>Zeus-X Lite · loadstring</span>
+      <button class="copy-btn" data-copy="loadstring(game:HttpGet('https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/cheat-lite.lua'))()">Копировать</button>
+    </div>
+    <div class="copy-body">loadstring(game:HttpGet("https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/cheat-lite.lua"))()</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-head">
+      <span>Zeus-X Aggressive · loadstring</span>
+      <button class="copy-btn" data-copy="loadstring(game:HttpGet('https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/cheat-aggressive.lua'))()">Копировать</button>
+    </div>
+    <div class="copy-body">loadstring(game:HttpGet("https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/cheat-aggressive.lua"))()</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-head">
+      <span>Loader</span>
+      <button class="copy-btn" data-copy="loadstring(game:HttpGet('https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/loader.lua'))()">Копировать</button>
+    </div>
+    <div class="copy-body">loadstring(game:HttpGet("https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/loader.lua"))()</div>
+  </div>
+
+  <div class="footer">
+    <span>© Zeus-X · 2026</span>
+    <span>Telegram: <a href="https://t.me/noir_xis">@noir_xis</a></span>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Скопировано</div>
+
+<script>
+  function showToast(text){
+    const t = document.getElementById("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(()=>t.classList.remove("show"), 1600);
+  }
+
+  async function copyText(text){
+    try{
+      if(navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){
+      return false;
+    }
+  }
+
+  document.querySelectorAll(".copy-btn").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const text = btn.getAttribute("data-copy");
+      const ok = await copyText(text);
+      if(ok){
+        const old = btn.textContent;
+        btn.textContent = "✓ Скопировано";
+        btn.classList.add("ok");
+        showToast("✓ Скопировано в буфер");
+        setTimeout(()=>{
+          btn.textContent = old;
+          btn.classList.remove("ok");
+        }, 1500);
+      }else{
+        showToast("✕ Не удалось скопировать");
+      }
+    });
+  });
+
+  document.querySelectorAll(".feat").forEach(card=>{
+    card.addEventListener("mousemove", e=>{
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty("--mx", x + "%");
+      card.style.setProperty("--my", y + "%");
+    });
+  });
+</script>
+</body>
+</html>
