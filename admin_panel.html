@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeus-X — Админ-панель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05040b;
+    --accent:#b482ff;
+    --accent2:#7a4dff;
+    --accent3:#e5d4ff;
+    --text:#f4efff;
+    --dim:#a396cc;
+    --green:#7dffb0;
+    --red:#ff5c7a;
+    --yellow:#ffd166;
+    --glass:rgba(26,19,46,.42);
+    --border:rgba(180,130,255,.22);
+    --border-strong:rgba(180,130,255,.45);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Inter,system-ui,sans-serif;
+    background:#05040b;color:var(--text);
+    min-height:100vh;padding:0 20px 60px;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;
+  }
+  .bg-layer{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite}
+  .blob.b1{width:520px;height:520px;background:#7a4dff;top:-140px;left:-120px}
+  .blob.b2{width:460px;height:460px;background:#b482ff;top:20%;right:-160px;animation-delay:-6s}
+  .blob.b3{width:420px;height:420px;background:#4d2dff;bottom:-160px;left:30%;animation-delay:-12s}
+  @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.08)}66%{transform:translate(-50px,50px) scale(.95)}}
+  .grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(180,130,255,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(180,130,255,.06) 1px, transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%, black 30%, transparent 80%)}
+  .wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    margin:0 -20px 26px;padding:16px 22px;position:sticky;top:0;z-index:50;
+    background:rgba(10,7,22,.55);backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    border-bottom:1px solid rgba(180,130,255,.12);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;box-shadow:0 8px 28px rgba(122,77,255,.5), inset 0 1px 0 rgba(255,255,255,.3);position:relative;overflow:hidden}
+  .logo::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.6s infinite}
+  @keyframes shine{to{transform:translateX(100%)}}
+  .brand h1{font-size:21px;font-weight:900;letter-spacing:.4px}
+  .brand p{font-size:11px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav a{color:var(--dim);text-decoration:none;font-size:13px;font-weight:600;padding:9px 14px;border-radius:11px;border:1px solid transparent;transition:.25s}
+  nav a:hover{color:#fff;background:rgba(180,130,255,.12);border-color:var(--border)}
+  nav a.active{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 22px rgba(122,77,255,.45)}
+
+  .page-head{margin-bottom:30px}
+  .page-head h2{font-size:clamp(28px,4.5vw,42px);font-weight:900;letter-spacing:-.5px;margin-bottom:10px}
+  .page-head h2 .grad{background:linear-gradient(90deg,#e5d4ff,#b482ff,#7a4dff,#e5d4ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 6s linear infinite}
+  @keyframes gradmove{to{background-position:300% 0}}
+  .page-head p{color:var(--dim);font-size:15px;max-width:660px;line-height:1.6}
+
+  .panel{border:1px solid var(--border);border-radius:var(--radius);padding:28px;background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);margin-bottom:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .panel h3{font-size:16px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+  .panel h3::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--accent2));box-shadow:0 0 14px rgba(180,130,255,.7)}
+
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;color:var(--dim);letter-spacing:.5px;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  .field input{width:100%;padding:13px 16px;border-radius:12px;background:rgba(10,8,20,.65);border:1px solid var(--border);color:var(--text);font-size:14px;font-family:"JetBrains Mono",monospace;outline:none;transition:.2s}
+  .field input:focus{border-color:var(--border-strong);box-shadow:0 0 0 4px rgba(180,130,255,.12)}
+  .field input::placeholder{color:var(--dim);opacity:.6}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:0;transition:.25s;position:relative;overflow:hidden}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 12px 30px rgba(122,77,255,.5)}
+  .btn.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+  .btn.ghost{background:rgba(180,130,255,.10);color:var(--text);border:1px solid var(--border)}
+  .btn.ghost:hover{background:rgba(180,130,255,.2);border-color:var(--border-strong)}
+  .btn.danger{background:rgba(255,92,122,.15);border:1px solid rgba(255,92,122,.4);color:var(--red)}
+  .btn.danger:hover{background:rgba(255,92,122,.25)}
+
+  .result{margin-top:16px;padding:16px;border-radius:14px;background:rgba(10,8,20,.65);border:1px solid var(--border);font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.65;display:none;white-space:pre-wrap;word-break:break-word}
+  .result.show{display:block}
+  .result.ok{border-color:rgba(125,255,176,.4);background:rgba(125,255,176,.06);color:var(--green)}
+  .result.err{border-color:rgba(255,92,122,.4);background:rgba(255,92,122,.06);color:var(--red)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .stat{border:1px solid var(--border);border-radius:14px;padding:16px;background:rgba(10,8,20,.55)}
+  .stat .v{font-size:24px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(90deg,#e5d4ff,#b482ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .l{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-top:4px}
+
+  .keys-table{display:flex;flex-direction:column;gap:8px}
+  .key-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:rgba(10,8,20,.55);font-family:"JetBrains Mono",monospace;font-size:12.5px}
+  .key-row .tk{color:var(--accent3);font-weight:700}
+  .key-row .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .badge{font-size:10.5px;padding:3px 8px;border-radius:6px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+  .badge.free{background:rgba(180,130,255,.18);color:var(--accent3)}
+  .badge.premium{background:rgba(255,209,102,.18);color:var(--yellow)}
+  .badge.active{background:rgba(125,255,176,.18);color:var(--green)}
+  .badge.banned{background:rgba(255,92,122,.18);color:var(--red)}
+  .badge.expired{background:rgba(255,255,255,.08);color:var(--dim)}
+  .key-row .actions{display:flex;gap:6px}
+  .mini-btn{background:rgba(180,130,255,.14);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;font-weight:700;font-family:inherit}
+  .mini-btn:hover{background:rgba(180,130,255,.28)}
+  .mini-btn.danger{background:rgba(255,92,122,.14);border-color:rgba(255,92,122,.35);color:var(--red)}
+
+  .footer{margin-top:52px;padding:26px 0;border-top:1px solid rgba(180,130,255,.12);color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .footer a{color:var(--accent);text-decoration:none;font-weight:600}
+  .footer a:hover{text-decoration:underline}
+
+  @media(max-width:720px){
+    body{padding:0 14px 40px}
+    header{margin:0 -14px 18px;padding:14px}
+    .panel{padding:20px}
+    nav a{padding:8px 11px;font-size:12px}
+    .key-row{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>
+        <h1>Zeus-X</h1>
+        <p>admin panel</p>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="shop.html">Магазин</a>
+      <a href="docs.html">Документация</a>
+      <a href="dashboard.html">Дашборд</a>
+      <a class="active" href="admin_panel.html">Админка</a>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <h2>Админ-<span class="grad">панель</span></h2>
+    <p>Введи админ-токен для управления ключами. Токен задаётся в переменной окружения <code style="font-family:monospace;color:var(--accent3)">ADMIN_TOKEN</code> на сервере.</p>
+  </div>
+
+  <div class="panel" id="loginPanel">
+    <h3>Авторизация</h3>
+    <div class="field">
+      <label>Админ-токен</label>
+      <input id="adminToken" type="password" placeholder="••••••••••••" autocomplete="off">
+    </div>
+    <button class="btn primary" id="loginBtn">🔓 Войти</button>
+    <div class="result" id="loginResult"></div>
+  </div>
+
+  <div id="adminContent" style="display:none">
+    <div class="panel">
+      <h3>Статистика</h3>
+      <div class="stats" id="statsBox"></div>
+      <button class="btn ghost" id="refreshStats">🔄 Обновить</button>
+    </div>
+
+    <div class="panel">
+      <h3>Создать ключ</h3>
+      <div class="row">
+        <button class="btn ghost" id="createFree">🎁 FREE (24ч)</button>
+        <button class="btn primary" id="createPremium">💎 PREMIUM (30д)</button>
+      </div>
+      <div class="result" id="createResult"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Управление ключом</h3>
+      <div class="field">
+        <label>Ключ</label>
+        <input id="keyInput" type="text" placeholder="ZXF-XXXX-XXXX" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="banBtn">🚫 Забанить</button>
+        <button class="btn ghost" id="unbanBtn">✅ Разбанить</button>
+        <button class="btn ghost" id="extendBtn">⏱ Продлить +24ч</button>
+        <button class="btn danger" id="deleteBtn">🗑 Удалить</button>
+      </div>
+      <div class="result" id="actionResult"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Последние ключи</h3>
+      <div class="keys-table" id="keysTable"></div>
+      <button class="btn ghost" id="refreshKeys" style="margin-top:14px">🔄 Обновить список</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>© Zeus-X · 2026</span>
+    <span>Telegram: <a href="https://t.me/noir_xis">@noir_xis</a></span>
+  </div>
+</div>
+
+<script>
+  const API = "https://zeus-key-mjep.onrender.com";
+  let adminToken = localStorage.getItem("zeusx_admin_token") || "";
+
+  const loginPanel = document.getElementById("loginPanel");
+  const adminContent = document.getElementById("adminContent");
+  const loginResult = document.getElementById("loginResult");
+  const createResult = document.getElementById("createResult");
+  const actionResult = document.getElementById("actionResult");
+  const statsBox = document.getElementById("statsBox");
+  const keysTable = document.getElementById("keysTable");
+
+  function show(el, text, cls){
+    el.textContent = text;
+    el.className = "result show " + (cls || "info");
+  }
+
+  function badge(text, cls){ return `<span class="badge ${cls}">${text}</span>`; }
+
+  async function api(path, body, method){
+    const res = await fetch(API + path, {
+      method: method || "POST",
+      headers: { "Content-Type": "application/json", "X-Admin-Token": adminToken },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const text = await res.text();
+    try{ return JSON.parse(text); }catch(_){ return { raw: text }; }
+  }
+
+  async function login(){
+    adminToken = document.getElementById("adminToken").value.trim();
+    if(!adminToken){ show(loginResult, "Введи токен", "err"); return; }
+    show(loginResult, "⏳ Проверка...");
+    try{
+      const data = await api("/admin/ping");
+      if(data.ok){
+        localStorage.setItem("zeusx_admin_token", adminToken);
+        show(loginResult, "✓ Доступ разрешён", "ok");
+        loginPanel.style.display = "none";
+        adminContent.style.display = "block";
+        loadStats();
+        loadKeys();
+      }else{
+        show(loginResult, "✕ Неверный токен или сервер недоступен", "err");
+      }
+    }catch(e){
+      show(loginResult, "✕ Нет соединения с сервером", "err");
+    }
+  }
+
+  async function loadStats(){
+    try{
+      const data = await api("/admin/stats", null, "GET");
+      if(!data.ok){ statsBox.innerHTML = `<div class="stat"><div class="v">—</div><div class="l">ошибка</div></div>`; return; }
+      const s = data.stats || data;
+      const items = [
+        ["total", "всего"],
+        ["free", "free"],
+        ["premium", "premium"],
+        ["active", "активных"],
+        ["banned", "забанено"],
+        ["users", "юзеров"],
+      ];
+      statsBox.innerHTML = items.map(([k, l])=>{
+        const v = s[k] != null ? s[k] : "—";
+        return `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+      }).join("");
+    }catch(e){
+      statsBox.innerHTML = `<div class="stat"><div class="v">—</div><div class="l">нет связи</div></div>`;
+    }
+  }
+
+  async function loadKeys(){
+    try{
+      const data = await api("/admin/keys?limit=20", null, "GET");
+      if(!data.ok || !data.keys){ keysTable.innerHTML = `<div class="key-row"><span class="tk">Ключей нет</span></div>`; return; }
+      keysTable.innerHTML = data.keys.map(k=>{
+        const now = Math.floor(Date.now() / 1000);
+        let statusBadge = badge("active", "active");
+        if(k.banned) statusBadge = badge("banned", "banned");
+        else if(k.expires_at < now) statusBadge = badge("expired", "expired");
+        const tierBadge = badge(k.tier, k.tier === "premium" ? "premium" : "free");
+        const dt = new Date(k.expires_at * 1000).toLocaleString();
+        return `
+          <div class="key-row">
+            <span class="tk">${k.token}</span>
+            <div class="meta">
+              ${tierBadge}
+              ${statusBadge}
+              <span style="color:var(--dim)">до ${dt}</span>
+            </div>
+            <div class="actions">
+              <button class="mini-btn" data-act="ban" data-token="${k.token}">бан</button>
+              <button class="mini-btn" data-act="unban" data-token="${k.token}">разбан</button>
+              <button class="mini-btn" data-act="extend" data-token="${k.token}">+24ч</button>
+              <button class="mini-btn danger" data-act="delete" data-token="${k.token}">удалить</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      keysTable.querySelectorAll("button[data-act]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const act = btn.getAttribute("data-act");
+          const token = btn.getAttribute("data-token");
+          doKeyAction(act, token);
+        });
+      });
+    }catch(e){
+      keysTable.innerHTML = `<div class="key-row"><span class="tk">Нет связи с сервером</span></div>`;
+    }
+  }
+
+  async function doKeyAction(act, token){
+    const map = { ban: "/admin/ban", unban: "/admin/unban", extend: "/admin/extend", delete: "/admin/delete" };
+    const path = map[act];
+    if(!path) return;
+    const body = act === "extend" ? { token, hours: 24 } : { token };
+    try{
+      const data = await api(path, body);
+      if(data.ok){
+        loadKeys(); loadStats();
+      }else{
+        show(actionResult, "✕ " + (data.error || "ошибка"), "err");
+      }
+    }catch(e){
+      show(actionResult, "✕ Нет соединения", "err");
+    }
+  }
+
+  document.getElementById("loginBtn").addEventListener("click", login);
+  document.getElementById("refreshStats").addEventListener("click", loadStats);
+  document.getElementById("refreshKeys").addEventListener("click", loadKeys);
+
+  document.getElementById("createFree").addEventListener("click", async ()=>{
+    show(createResult, "⏳ Создаём...");
+    try{
+      const data = await api("/admin/create", { tier: "free" });
+      if(data.ok){
+        show(createResult, `✓ Ключ создан:\n${data.token}`, "ok");
+        loadKeys(); loadStats();
+      }else{
+        show(createResult, "✕ " + (data.error || "ошибка"), "err");
+      }
+    }catch(e){ show(createResult, "✕ Нет соединения", "err"); }
+  });
+
+  document.getElementById("createPremium").addEventListener("click", async ()=>{
+    show(createResult, "⏳ Создаём...");
+    try{
+      const data = await api("/admin/create", { tier: "premium" });
+      if(data.ok){
+        show(createResult, `✓ Ключ создан:\n${data.token}`, "ok");
+        loadKeys(); loadStats();
+      }else{
+        show(createResult, "✕ " + (data.error || "ошибка"), "err");
+      }
+    }catch(e){ show(createResult, "✕ Нет соединения", "err"); }
+  });
+
+  function bindAction(id, act){
+    document.getElementById(id).addEventListener("click", ()=>{
+      const key = document.getElementById("keyInput").value.trim();
+      if(!key){ show(actionResult, "Введи ключ", "err"); return; }
+      doKeyAction(act, key);
+    });
+  }
+  bindAction("banBtn", "ban");
+  bindAction("unbanBtn", "unban");
+  bindAction("extendBtn", "extend");
+  bindAction("deleteBtn", "delete");
+
+  document.getElementById("adminToken").addEventListener("keydown", e=>{
+    if(e.key === "Enter") login();
+  });
+
+  if(adminToken){
+    document.getElementById("adminToken").value = adminToken;
+    login();
+  }
+</script>
+</body>
+</html>
