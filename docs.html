@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeus-X — Документация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05040b;
+    --accent:#b482ff;
+    --accent2:#7a4dff;
+    --accent3:#e5d4ff;
+    --text:#f4efff;
+    --dim:#a396cc;
+    --green:#7dffb0;
+    --red:#ff5c7a;
+    --yellow:#ffd166;
+    --glass:rgba(26,19,46,.42);
+    --border:rgba(180,130,255,.22);
+    --border-strong:rgba(180,130,255,.45);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Inter,system-ui,sans-serif;
+    background:#05040b;
+    color:var(--text);
+    min-height:100vh;
+    padding:0 20px 60px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .bg-layer{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite}
+  .blob.b1{width:520px;height:520px;background:#7a4dff;top:-140px;left:-120px}
+  .blob.b2{width:460px;height:460px;background:#b482ff;top:20%;right:-160px;animation-delay:-6s}
+  .blob.b3{width:420px;height:420px;background:#4d2dff;bottom:-160px;left:30%;animation-delay:-12s}
+  @keyframes drift{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(60px,-40px) scale(1.08)}
+    66%{transform:translate(-50px,50px) scale(.95)}
+  }
+  .grid-overlay{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(180,130,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(180,130,255,.06) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at 50% 0%, black 30%, transparent 80%);
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:14px;flex-wrap:wrap;
+    margin:0 -20px 26px;padding:16px 22px;
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,7,22,.55);
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    border-bottom:1px solid rgba(180,130,255,.12);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:46px;height:46px;border-radius:14px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;
+    box-shadow:0 8px 28px rgba(122,77,255,.5), inset 0 1px 0 rgba(255,255,255,.3);
+    position:relative;overflow:hidden;
+  }
+  .logo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+    transform:translateX(-100%);animation:shine 3.6s infinite;
+  }
+  @keyframes shine{to{transform:translateX(100%)}}
+  .brand h1{font-size:21px;font-weight:900;letter-spacing:.4px}
+  .brand p{font-size:11px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav a{
+    color:var(--dim);text-decoration:none;font-size:13px;font-weight:600;
+    padding:9px 14px;border-radius:11px;border:1px solid transparent;
+    transition:.25s;
+  }
+  nav a:hover{color:#fff;background:rgba(180,130,255,.12);border-color:var(--border)}
+  nav a.active{
+    color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 8px 22px rgba(122,77,255,.45);
+  }
+
+  .page-head{margin-bottom:34px}
+  .page-head h2{
+    font-size:clamp(28px,4.5vw,42px);font-weight:900;letter-spacing:-.5px;margin-bottom:10px;
+  }
+  .page-head h2 .grad{
+    background:linear-gradient(90deg,#e5d4ff,#b482ff,#7a4dff,#e5d4ff);
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradmove 6s linear infinite;
+  }
+  @keyframes gradmove{to{background-position:300% 0}}
+  .page-head p{color:var(--dim);font-size:15px;max-width:640px;line-height:1.6}
+
+  .steps{display:flex;flex-direction:column;gap:16px;margin-bottom:34px}
+  .step{
+    position:relative;border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px 26px;
+    background:var(--glass);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    transition:.25s;
+  }
+  .step:hover{border-color:var(--border-strong);box-shadow:0 18px 44px rgba(60,30,140,.35)}
+  .step .num{
+    position:absolute;top:-14px;left:22px;
+    width:36px;height:36px;border-radius:11px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;
+    box-shadow:0 8px 24px rgba(122,77,255,.5), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .step h3{font-size:17px;font-weight:800;margin:8px 0 8px;letter-spacing:.2px}
+  .step p{color:var(--dim);font-size:13.5px;line-height:1.65}
+
+  .code-block{
+    border:1px solid var(--border);border-radius:16px;overflow:hidden;
+    background:rgba(10,8,20,.65);
+    backdrop-filter:blur(14px) saturate(160%);
+    margin-top:14px;
+  }
+  .code-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 16px;background:rgba(180,130,255,.08);
+    border-bottom:1px solid rgba(180,130,255,.14);
+    font-size:11.5px;color:var(--dim);letter-spacing:.5px;text-transform:uppercase;font-weight:700;
+  }
+  .code-body{
+    padding:16px;font-family:"JetBrains Mono",monospace;font-size:13px;
+    color:#ede1ff;word-break:break-all;line-height:1.65;
+  }
+  .copy-btn{
+    background:rgba(180,130,255,.16);border:1px solid var(--border);
+    color:var(--text);border-radius:9px;padding:7px 12px;font-size:11.5px;
+    cursor:pointer;font-weight:700;transition:.2s;font-family:inherit;
+  }
+  .copy-btn:hover{background:rgba(180,130,255,.3);border-color:var(--border-strong)}
+  .copy-btn.ok{background:rgba(125,255,176,.2);border-color:rgba(125,255,176,.5);color:var(--green)}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:14px;margin-bottom:34px;
+  }
+  .card{
+    border:1px solid var(--border);border-radius:18px;padding:22px;
+    background:var(--glass);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    transition:.25s;
+  }
+  .card:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:0 18px 44px rgba(60,30,140,.35)}
+  .card h4{font-size:14px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .card h4 .k{
+    background:rgba(180,130,255,.18);border:1px solid var(--border);
+    border-radius:7px;padding:2px 8px;font-family:"JetBrains Mono",monospace;
+    font-size:11.5px;color:var(--accent3);font-weight:700;
+  }
+  .card p{color:var(--dim);font-size:13px;line-height:1.55}
+
+  .section-title{
+    font-size:22px;font-weight:900;margin:40px 0 8px;
+    display:flex;align-items:center;gap:10px;letter-spacing:.3px;
+  }
+  .section-title::before{
+    content:"";width:4px;height:22px;border-radius:4px;
+    background:linear-gradient(180deg,var(--accent),var(--accent2));
+    box-shadow:0 0 16px rgba(180,130,255,.7);
+  }
+  .section-sub{color:var(--dim);font-size:13.5px;margin:0 0 18px 14px}
+
+  .footer{
+    margin-top:52px;padding:26px 0;border-top:1px solid rgba(180,130,255,.12);
+    color:var(--dim);font-size:12.5px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .footer a{color:var(--accent);text-decoration:none;font-weight:600}
+  .footer a:hover{text-decoration:underline}
+
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(28px);
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;font-weight:700;font-size:13.5px;padding:14px 24px;border-radius:13px;
+    opacity:0;pointer-events:none;transition:.3s;z-index:99;
+    box-shadow:0 18px 44px rgba(122,77,255,.55);
+    display:flex;align-items:center;gap:9px;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:720px){
+    body{padding:0 14px 40px}
+    header{margin:0 -14px 18px;padding:14px}
+    .step{padding:20px 18px}
+    nav a{padding:8px 11px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>
+        <h1>Zeus-X</h1>
+        <p>premium cheat for roblox</p>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="shop.html">Магазин</a>
+      <a class="active" href="docs.html">Документация</a>
+      <a href="dashboard.html">Дашборд</a>
+      <a href="admin_panel.html">Админка</a>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <h2>Документация и <span class="grad">инструкция</span></h2>
+    <p>Запуск, настройка, решение проблем. Всё, что нужно знать перед первым запуском.</p>
+  </div>
+
+  <div class="section-title">Запуск</div>
+  <div class="section-sub">5 шагов от нуля до игры</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h3>Получи ключ в Telegram</h3>
+      <p>Напиши боту <a href="https://t.me/noir_xis" style="color:var(--accent)">@noir_xis</a> /start, нажми «🎁 ЗАБРАТЬ FREE ВЕРСИЮ» или купи Premium в магазине. Бот пришлёт ключ формата <code>ZXF-XXXX-XXXX</code> или <code>ZXP-XXXX-XXXX</code>.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h3>Скопируй скрипт</h3>
+      <p>Вставь эту строку в Delta Executor:</p>
+      <div class="code-block">
+        <div class="code-head">
+          <span>Lite</span>
+          <button class="copy-btn" data-copy="loadstring(game:HttpGet('https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/cheat-lite.lua'))()">Копировать</button>
+        </div>
+        <div class="code-body">loadstring(game:HttpGet("https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/cheat-lite.lua"))()</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h3>Запусти в Roblox</h3>
+      <p>Открой Roblox, зайди в игру, открой Delta, вставь скрипт, нажми Execute. Появится окно ввода ключа.</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <h3>Введи ключ</h3>
+      <p>Введи ключ из Telegram в поле «КЛЮЧ...» и нажми «ВОЙТИ». Если ключ активен — откроется основное меню Zeus-X.</p>
+    </div>
+    <div class="step">
+      <div class="num">5</div>
+      <h3>Настрой и играй</h3>
+      <p>Выбери фичи в меню: Aim, Silent, Trigger, ESP, Chams, Wallhack, Noclip, Fly. Конфиг сохраняется кнопкой 💾, загружается кнопкой 📂.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Управление</div>
+  <div class="section-sub">Клавиши по умолчанию</div>
+
+  <div class="grid">
+    <div class="card">
+      <h4>Aim Key <span class="k">MouseButton2</span></h4>
+      <p>Зажми правую кнопку мыши — аим начнёт наводиться на ближайшую цель в FOV.</p>
+    </div>
+    <div class="card">
+      <h4>Fast Key <span class="k">LeftShift</span></h4>
+      <p>Ускоренное наведение в 2.5 раза, пока зажат Shift.</p>
+    </div>
+    <div class="card">
+      <h4>Trigger Key <span class="k">MouseButton1</span></h4>
+      <p>Клик — триггербот выстрелит, когда прицел окажется в зоне цели.</p>
+    </div>
+    <div class="card">
+      <h4>Noclip <span class="k">N</span></h4>
+      <p>Тумблер: проходить сквозь стены и объекты.</p>
+    </div>
+    <div class="card">
+      <h4>Fly <span class="k">F</span></h4>
+      <p>Тумблер: полёт. WASD + Space / Ctrl для движения.</p>
+    </div>
+    <div class="card">
+      <h4>Panic <span class="k">End</span></h4>
+      <p>Отключает все активные фичи мгновенно.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Настройки</div>
+  <div class="section-sub">Что можно менять</div>
+
+  <div class="grid">
+    <div class="card">
+      <h4>Aim</h4>
+      <p>FOV, Smooth, FastSmooth, Mode (camera/mouse), Prediction, TargetLockMs, HitPriority, Curve.</p>
+    </div>
+    <div class="card">
+      <h4>Silent</h4>
+      <p>HitChance, RequireVisible, Part, FreezeMs, PerShotCooldownMs, PartRotation.</p>
+    </div>
+    <div class="card">
+      <h4>Trigger</h4>
+      <p>Mode (esp-box/hitbox/pixel/universal), Delay, AutoDelay, RandomizeDelay, Burst, Prefire.</p>
+    </div>
+    <div class="card">
+      <h4>ESP</h4>
+      <p>Box, Name, Health, Distance, Tracer, HeadDot, Skeleton, Chams, OffScreen, Rings, цвета.</p>
+    </div>
+    <div class="card">
+      <h4>Movement</h4>
+      <p>Fly (normal/hover/cruise), Speed, LongJump, AntiFall, AutoClimb, Noclip.</p>
+    </div>
+    <div class="card">
+      <h4>Anti-detect</h4>
+      <p>FakeReaction, AimMissChance, KickWarning, SuspiciousCheck, HWID-привязка.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Ошибки</div>
+  <div class="section-sub">Что делать, если что-то не работает</div>
+
+  <div class="grid">
+    <div class="card">
+      <h4>❌ «неверный ключ»</h4>
+      <p>Ключ истёк, привязан к другому HWID, или сервер проверки не отвечает. Напиши в Telegram — перевыпустим.</p>
+    </div>
+    <div class="card">
+      <h4>❌ «ключ на другом устройстве»</h4>
+      <p>Ключ активирован на другом HWID. Нужна смена устройства — напиши в Telegram.</p>
+    </div>
+    <div class="card">
+      <h4>❌ «срок истёк»</h4>
+      <p>Время действия ключа вышло. Купи новый или возьми FREE заново.</p>
+    </div>
+    <div class="card">
+      <h4>❌ «нет соединения»</h4>
+      <p>Сервер keygate спит (Render free tier). Подожди 30–50 секунд и попробуй снова.</p>
+    </div>
+    <div class="card">
+      <h4>❌ Меню не открывается</h4>
+      <p>Скрипт не загрузился или упал. Открой консоль Delta и скинь текст ошибки в Telegram.</p>
+    </div>
+    <div class="card">
+      <h4>❌ Кикнуло из игры</h4>
+      <p>Сработал античит или фичи слишком заметные. Отключи Chams, Wallhack, HitboxExpander, Fly, Noclip и попробуй снова.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>© Zeus-X · 2026</span>
+    <span>Telegram: <a href="https://t.me/noir_xis">@noir_xis</a></span>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Скопировано</div>
+
+<script>
+  function showToast(text){
+    const t = document.getElementById("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(()=>t.classList.remove("show"), 1600);
+  }
+
+  async function copyText(text){
+    try{
+      if(navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){
+      return false;
+    }
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const ok = await copyText(btn.getAttribute("data-copy"));
+      if(ok){
+        const old = btn.textContent;
+        btn.textContent = "✓ Скопировано";
+        btn.classList.add("ok");
+        showToast("✓ Скопировано в буфер");
+        setTimeout(()=>{ btn.textContent = old; btn.classList.remove("ok"); }, 1400);
+      }else{
+        showToast("✕ Не удалось скопировать");
+      }
+    });
+  });
+</script>
+</body>
+</html>
