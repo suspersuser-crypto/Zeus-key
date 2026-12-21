@@ -22,9 +22,9 @@ from telegram.constants import ParseMode
 # ============================================================
 # CONFIG
 # ============================================================
-BOT_TOKEN = os.getenv("BOT_TOKEN", "ВСТАВЬ_ТОКЕН")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9002915128:AAGBiAw8tHHVlFYfL0QKV3C0-j99dScbX5U")
 ADMIN_IDS = set(
-    int(x) for x in os.getenv("ADMIN_IDS", "123456789").split(",") if x.strip()
+    int(x) for x in os.getenv("ADMIN_IDS", "8882559913").split(",") if x.strip()
 )
 DB_PATH = os.getenv("DB_PATH", "zeusx.db")
 
@@ -32,7 +32,7 @@ SHOP_URL = "https://suspersuser-crypto.github.io/Zeus-key/shop.html"
 SITE_URL = "https://suspersuser-crypto.github.io/Zeus-key/"
 LITE_URL = "https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/cheat-lite.lua"
 AGGRESSIVE_URL = "https://raw.githubusercontent.com/suspersuser-crypto/Zeus-key/main/cheat-aggressive.lua"
-TG_LINK = "https://t.me/noir_xis"
+TG_LINK = "https://t.me/cot3007"
 
 FREE_KEY_TTL_HOURS = 24
 FREE_KEY_ACTIVATIONS = 1
